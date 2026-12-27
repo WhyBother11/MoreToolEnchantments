@@ -33,6 +33,13 @@ public static class Enchantments
         }
     }
 
+    public static void OnEnchantmentToggled()
+    {
+        var field = Helper.Reflection.GetField<List<BaseEnchantment>?>(typeof(BaseEnchantment), "_enchantments");
+        var list = field.GetValue();
+        list = null;
+    }
+
     /// <summary>
     /// Postfix for BaseEnchantment.GetAvailableEnchantments to add mod enchantments if needed.
     /// </summary>
@@ -42,8 +49,11 @@ public static class Enchantments
     private static void BaseEnchantment_GetAvailableEnchantments_Postfix(ref List<BaseEnchantment> __result)
     {
         var field = Helper.Reflection.GetField<List<BaseEnchantment>?>(typeof(BaseEnchantment), "_enchantments");
-        if (field.GetValue() is null) 
+        if (field.GetValue() is null)
+        {
+            Log.Error("NUUUUUUULL");
             __result.AddRange(ModEnchantments.FilterOutDisabled());
+        }
     }
 
     private static List<BaseEnchantment> FilterOutDisabled(this List<BaseEnchantment> enchantments)

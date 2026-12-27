@@ -14,10 +14,12 @@ public class RainLoverEnchantment : FishingRodEnchantment
 {
     public override string GetName() => Helper.Translation.Get("enchantment.rain-lover.name");
 
-    public override void AddEquipmentEffects(BuffEffects effects)
+    [HarmonyPatch(typeof(Tool), nameof(Tool.AddEquipmentEffects))]
+    [HarmonyPostfix]
+    private static void Tool_AddEquipmentEffects_Postfix(Tool __instance, BuffEffects effects)
     {
-        base.AddEquipmentEffects(effects);
-        if (Game1.player.currentLocation.IsRainingHere())
+        if (Game1.player.currentLocation is not null && Game1.player.currentLocation.IsRainingHere() && 
+            __instance.hasEnchantmentOfType<RainLoverEnchantment>())
         {
             effects.FishingLevel.Value += Config.RainLoverFishingLevel;
         }

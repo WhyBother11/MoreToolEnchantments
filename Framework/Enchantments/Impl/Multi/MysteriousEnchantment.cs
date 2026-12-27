@@ -4,6 +4,7 @@ using HarmonyLib;
 using MoreToolEnchantments.Framework.Util;
 using StardewValley;
 using StardewValley.Enchantments;
+using StardewValley.TerrainFeatures;
 using StardewValley.Tools;
 using Utility = MoreToolEnchantments.Framework.Util.Utility;
 
@@ -14,7 +15,7 @@ namespace MoreToolEnchantments.Framework.Enchantments.Impl.Multi;
 [HarmonyPatch]
 public class MysteriousEnchantment : BaseEnchantment
 {
-    public override bool CanApplyTo(Item item) => item is StardewValley.Tools.Hoe or Pan;
+    public override bool CanApplyTo(Item item) => item is StardewValley.Tools.Hoe or Pan or StardewValley.Tools.Axe;
 
     public override string GetName() => Helper.Translation.Get("enchantment.mysterious.name");
 
@@ -80,6 +81,32 @@ public class MysteriousEnchantment : BaseEnchantment
         catch (Exception e)
         {
             Log.Error("Failed to inject instructions for multiplying mystery box chance for pan.", e);
+            return instructions;
+        }
+    }
+
+    [HarmonyPatch(typeof(Tree), nameof(Tree.performToolAction))]
+    [HarmonyTranspiler]
+    private static IEnumerable<CodeInstruction> Tree_performToolAction_Transpiler(
+        IEnumerable<CodeInstruction> instructions)
+    {
+        try
+        {
+            var matcher = new CodeMatcher(instructions);
+            matcher.MatchStartForward(
+                new CodeMatch(OpCodes.Ldc_R8, 0.005),
+                new CodeMatch(OpCodes.Ldnull),
+                new CodeMatch(OpCodes.Call, AccessTools.Method(typeof(SUtility), nameof(SUtility.tryRollMysteryBox)))
+            ).ThrowIfNotMatch("Cannot find instructions for rolling mystery box.")
+                .Advance(1);
+            matcher.Insert(
+                new CodeMatch(OpCodes.Call, AccessTools.Method(typeof(MysteriousEnchantment), nameof(AdjustChance)))
+            );
+            return matcher.Instructions();
+        }
+        catch (Exception e)
+        {
+            Log.Error("Failed to inject instructions for multiplying mystery box chance for chopping trees.", e);
             return instructions;
         }
     }

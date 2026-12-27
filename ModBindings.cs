@@ -5,6 +5,7 @@ global using Vector2 = Microsoft.Xna.Framework.Vector2;
 global using SUtility = StardewValley.Utility;
 global using SObject = StardewValley.Object;
 using MoreToolEnchantments.Integrations;
+using MoreToolEnchantments.Integrations.Gmcm;
 using StardewModdingAPI;
 
 namespace MoreToolEnchantments;
@@ -22,4 +23,6 @@ public static class ModBindings
     public static string Id => ModEntry.Instance.ModManifest.UniqueID;
     
     public static ISpaceCoreApi SpaceCoreApi => ModEntry.Instance.SpaceCoreApi;
+    
+    public static IGenericModConfigMenuApi GmcmApi => ModEntry.Instance.GmcmApi;
 }

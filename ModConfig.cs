@@ -43,20 +43,20 @@ public class ModConfig
     public bool IncludeFortunate { get; set; } = true;
     
     // Axe
-    public double TapperChance { get; set; } = 0.1;
-    
     public double FungalMushroomChance { get; set; } = 0.15;
     
     public double FungalSeedChance { get; set; } = 0.01;
     
-    // Fishing Rod
-    public double TreasureHunterChance { get; set; } = 0.15;
+    public double TapperChance { get; set; } = 0.1;
     
+    // Fishing Rod
     public int RainLoverFishingLevel { get; set; } = 1;
 
     public float RainLoverCatchTime { get; set; } = 0.66f;
 
-    public int RelaxingRestoreStamina { get; set; } = 2;
+    public int RelaxingRestoreStamina { get; set; } = 3;
+    
+    public double TreasureHunterChance { get; set; } = 0.15;
     
     // Hoe
     public double DollLoverAncientChance { get; set; } = 0.5;
@@ -69,6 +69,8 @@ public class ModConfig
     public double ExplosiveChance { get; set; } = 0.1;
     
     public double FindingShaftChance { get; set; } = 0.1;
+
+    public double FindingLadderMult { get; set; } = 1.25;
     
     // Scythe
     public double PreservingChance { get; set; } = 0.5;
@@ -76,21 +78,21 @@ public class ModConfig
     public double ReplantingChance { get; set; } = 0.15;
     
     // Multi
-    public double RestoringSilverChance { get; set; } = 0.25;
-    
-    public double RestoringGoldChance { get; set; } = 0.2;
-
-    public double MysteriousChanceMult { get; set; } = 2.0;
-
-    public double FortunateChance { get; set; } = 0.25;
-    
-    public bool AutomaticAxeOnNonGrownTree { get; set; } = false;
-    
     public bool AutomaticEnableAll { get; set; } = true;
     
     public bool AutomaticEnableHoeDirt { get; set; } = false;
+    
+    public bool AutomaticAxeOnNonGrownTree { get; set; } = false;
 
     public KeybindList AutomaticToggleKeys { get; set; } = KeybindList.Parse("T");
     
     public KeybindList AutomaticToggleHoeDirtKeys { get; set; } = KeybindList.Parse("H");
+    
+    public double FortunateChance { get; set; } = 0.25;
+    
+    public double MysteriousChanceMult { get; set; } = 2.0;
+    
+    public double RestoringSilverChance { get; set; } = 0.25;
+    
+    public double RestoringGoldChance { get; set; } = 0.2;
 }

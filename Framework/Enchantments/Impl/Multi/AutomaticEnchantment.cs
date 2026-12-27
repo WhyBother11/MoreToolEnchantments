@@ -20,7 +20,8 @@ public class AutomaticEnchantment : BaseEnchantment
     
     private static readonly PerScreen<bool> ShouldHoldTool = new(() => false);
     
-    public override bool CanApplyTo(Item item) => item is StardewValley.Tools.Pickaxe or StardewValley.Tools.Axe;
+    public override bool CanApplyTo(Item item) => item is StardewValley.Tools.Pickaxe or StardewValley.Tools.Axe 
+        or StardewValley.Tools.Hoe or WateringCan;
 
     public override string GetName() => Helper.Translation.Get("enchantment.automatic.name");
 
@@ -66,13 +67,6 @@ public class AutomaticEnchantment : BaseEnchantment
                         break;
                 }
                 break;
-            case MeleeWeapon wpn when wpn.isScythe():
-                foreach (var actionTile in GetScytheRange(player.Tile))
-                {
-                    if (TryUseScythe(player.currentLocation, actionTile, player, wpn))
-                        break;
-                }
-                break;
         }
     }
     
@@ -96,17 +90,6 @@ public class AutomaticEnchantment : BaseEnchantment
         yield return new Vector2(origin.X - 1, origin.Y);
         yield return new Vector2(origin.X + 1, origin.Y);
         yield return new Vector2(origin.X, origin.Y + 1);
-    }
-
-    private static IEnumerable<Vector2> GetScytheRange(Vector2 origin)
-    {
-        for (var x = -1; x <= 1; x++)
-        {
-            for (var y = -1; y <= 1; y++)
-            {
-                yield return new Vector2(origin.X + x, origin.Y + y);
-            }
-        }
     }
 
     private static bool TryUsePickaxe(GameLocation loc, Vector2 tile, Farmer player, StardewValley.Tools.Pickaxe pickaxe)
@@ -159,17 +142,6 @@ public class AutomaticEnchantment : BaseEnchantment
             !loc.IsTileBlockedBy(tile))
         {
             BeginHoldingTool(tile, player);
-            return true;
-        }
-        return false;
-    }
-
-    private static bool TryUseScythe(GameLocation loc, Vector2 tile, Farmer player, Tool scythe)
-    {
-        loc.terrainFeatures.TryGetValue(tile, out var feature);
-        if (feature is HoeDirt dirt && dirt.readyForHarvest() || feature is Grass)
-        {
-            TriggerTool(tile, player);
             return true;
         }
         return false;

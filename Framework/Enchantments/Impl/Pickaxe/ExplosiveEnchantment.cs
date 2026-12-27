@@ -4,11 +4,9 @@ using HarmonyLib;
 using MoreToolEnchantments.Framework.Util;
 using StardewValley;
 using StardewValley.Enchantments;
-using StardewValley.Locations;
 
 namespace MoreToolEnchantments.Framework.Enchantments.Impl.Pickaxe;
 
-// todo: check GameLocation.OnStoneDestroyed
 [XmlType("Mods_WhyBother11_MTEnch_Explosive")]
 [Enchantment]
 [HarmonyPatch]

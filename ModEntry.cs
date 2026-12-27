@@ -2,6 +2,8 @@ using System.Reflection;
 using HarmonyLib;
 using MoreToolEnchantments.Framework.Util;
 using MoreToolEnchantments.Integrations;
+using MoreToolEnchantments.Integrations.Gmcm;
+using MoreToolEnchantments.Integrations.Gmcm.Pages;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 
@@ -15,6 +17,8 @@ public class ModEntry : Mod
     public ModLog Log { get; private set; }
     
     public ISpaceCoreApi SpaceCoreApi { get; private set; }
+    
+    public IGenericModConfigMenuApi GmcmApi { get; private set; }
     
     public ModConfig Config { get; private set; }
     #nullable restore
@@ -37,6 +41,7 @@ public class ModEntry : Mod
     private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
     {
         InitSpaceCoreApi();
+        InitGmcmApi();
         var registrableClasses = Assembly.GetExecutingAssembly().GetTypes()
             .Where(t => t.IsDefined(typeof(LaunchRegistrable)));
         Register(registrableClasses);
@@ -45,6 +50,20 @@ public class ModEntry : Mod
     private void InitSpaceCoreApi()
     {
         SpaceCoreApi = Helper.ModRegistry.GetApi<ISpaceCoreApi>("spacechase0.SpaceCore")!;
+    }
+
+    private void InitGmcmApi()
+    {
+        var configMenu = Helper.ModRegistry.GetApi<IGenericModConfigMenuApi>("spacechase0.GenericModConfigMenu");
+        if (configMenu is null)
+            return;
+        GmcmApi = configMenu;
+        configMenu.Register(
+            mod: ModManifest,
+            reset: () => Config = new ModConfig(),
+            save: () => Helper.WriteConfig(Config)
+        );
+        MainPageBuilder.Build();
     }
     
     private static void Register(IEnumerable<Type> types)
