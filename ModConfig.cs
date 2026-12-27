@@ -1,0 +1,96 @@
+using StardewModdingAPI.Utilities;
+
+namespace MoreToolEnchantments;
+
+public class ModConfig
+{
+    // Axe
+    public bool IncludeTapper { get; set; } = true;
+    
+    public bool IncludeFungal { get; set; } = true;
+    
+    // Fishing Rod
+    public bool IncludeRainLover { get; set; } = true;
+    
+    public bool IncludeTreasureHunter { get; set; } = true;
+    
+    public bool IncludeRelaxing { get; set; } = true;
+    
+    // Hoe
+    public bool IncludeDollLover { get; set; } = true;
+    
+    public bool IncludePaleontologist { get; set; } = true;
+    
+    // Pickaxe
+    public bool IncludeExplosive { get; set; } = true;
+    
+    public bool IncludeFinding { get; set; } = true;
+    
+    // Scythe
+    public bool IncludePreserving { get; set; } = true;
+    
+    public bool IncludeReplanting { get; set; } = true;
+    
+    public bool IncludeSowing { get; set; } = true;
+    
+    // Multi
+    public bool IncludeRestoring { get; set; } = true;
+    
+    public bool IncludeAutomatic { get; set; } = true;
+    
+    public bool IncludeMysterious { get; set; } = true;
+    
+    public bool IncludeFortunate { get; set; } = true;
+    
+    // Axe
+    public double TapperChance { get; set; } = 0.1;
+    
+    public double FungalMushroomChance { get; set; } = 0.15;
+    
+    public double FungalSeedChance { get; set; } = 0.01;
+    
+    // Fishing Rod
+    public double TreasureHunterChance { get; set; } = 0.15;
+    
+    public int RainLoverFishingLevel { get; set; } = 1;
+
+    public float RainLoverCatchTime { get; set; } = 0.66f;
+
+    public int RelaxingRestoreStamina { get; set; } = 2;
+    
+    // Hoe
+    public double DollLoverAncientChance { get; set; } = 0.5;
+
+    public double DollLoverStrangeChance { get; set; } = 0.05;
+
+    public double PaleontologistChanceMult { get; set; } = 4.0;
+    
+    // Pickaxe
+    public double ExplosiveChance { get; set; } = 0.1;
+    
+    public double FindingShaftChance { get; set; } = 0.1;
+    
+    // Scythe
+    public double PreservingChance { get; set; } = 0.5;
+    
+    public double ReplantingChance { get; set; } = 0.15;
+    
+    // Multi
+    public double RestoringSilverChance { get; set; } = 0.25;
+    
+    public double RestoringGoldChance { get; set; } = 0.2;
+
+    public double MysteriousChanceMult { get; set; } = 2.0;
+
+    public double FortunateChance { get; set; } = 0.25;
+    
+    public bool AutomaticAxeOnNonGrownTree { get; set; } = false;
+    
+    public bool AutomaticEnableAll { get; set; } = true;
+    
+    public bool AutomaticEnableHoeDirt { get; set; } = false;
+
+    public KeybindList AutomaticToggleKeys { get; set; } = KeybindList.Parse("T");
+    
+    public KeybindList AutomaticToggleHoeDirtKeys { get; set; } = KeybindList.Parse("H");
+}
