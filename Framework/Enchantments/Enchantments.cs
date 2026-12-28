@@ -4,13 +4,12 @@ using MoreToolEnchantments.Framework.Enchantments.Impl.Axe;
 using MoreToolEnchantments.Framework.Enchantments.Impl.FishingRod;
 using MoreToolEnchantments.Framework.Enchantments.Impl.Hoe;
 using MoreToolEnchantments.Framework.Enchantments.Impl.Multi;
+using MoreToolEnchantments.Framework.Enchantments.Impl.Pan;
 using MoreToolEnchantments.Framework.Enchantments.Impl.Pickaxe;
 using MoreToolEnchantments.Framework.Enchantments.Impl.Scythe;
+using MoreToolEnchantments.Framework.Enchantments.Impl.WateringCan;
 using MoreToolEnchantments.Framework.Util;
-using StardewValley;
 using StardewValley.Enchantments;
-using StardewValley.Menus;
-using StardewValley.Tools;
 using PreservingEnchantment = StardewValley.Enchantments.PreservingEnchantment;
 
 namespace MoreToolEnchantments.Framework.Enchantments;
@@ -63,22 +62,24 @@ public static class Enchantments
         {
             switch (enchantment)
             {
-                case TapperEnchantment when Config.IncludeTapper:
                 case FungalEnchantment when Config.IncludeFungal:
+                case TapperEnchantment when Config.IncludeTapper:
                 case RainLoverEnchantment when Config.IncludeRainLover:
+                case RelaxingEnchantment when Config.IncludeRelaxing:
                 case TreasureHunterEnchantment when Config.IncludeTreasureHunter:
-                case RelaxingEnchantment when Config.IncludeRelaxing:    
                 case DollLoverEnchantment when Config.IncludeDollLover:
                 case PaleontologistEnchantment when Config.IncludePaleontologist:
+                case GoldRushEnchantment when Config.IncludeGoldRush:
                 case ExplosiveEnchantment when Config.IncludeExplosive:
                 case FindingEnchantment when Config.IncludeFinding:    
                 case PreservingEnchantment when Config.IncludePreserving:
                 case ReplantingEnchantment when Config.IncludeReplanting:
-                case SowingEnchantment when Config.IncludeSowing:    
-                case AutomaticEnchantment when Config.IncludeAutomatic:    
-                case RestoringEnchantment when Config.IncludeRestoring:    
-                case MysteriousEnchantment when Config.IncludeMysterious:
+                case SpeedyEnchantment when Config.IncludeSpeedy:
+                case AutomaticEnchantment when Config.IncludeAutomatic:
                 case FortunateEnchantment when Config.IncludeFortunate:
+                case MysteriousEnchantment when Config.IncludeMysterious:
+                case RestoringEnchantment when Config.IncludeRestoring:
+                case SowingEnchantment when Config.IncludeSowing:   
                     copy.Add(enchantment);
                     break;
             }

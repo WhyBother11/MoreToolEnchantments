@@ -3,7 +3,7 @@
     "Author": "WhyBother11",
     "Version": "%ProjectVersion%",
     "UniqueId": "WhyBother11.MoreToolEnchantments",
-    "Description": "Add a bunch of enchantments for tools.",
+    "Description": "Add a bunch of new enchantments for tools.",
     "EntryDll": "MoreToolEnchantments.dll",
     "MinimumApiVersion": "4.3.0",
     "Dependencies": [
@@ -11,5 +11,8 @@
             "UniqueID": "spacechase0.SpaceCore",
             "MinimumVersion": "1.28.4"
         }
+    ],
+    "UpdateKeys": [
+        "Nexus:57970"
     ]
 }

@@ -5,6 +5,7 @@ using StardewModdingAPI.Events;
 using StardewModdingAPI.Utilities;
 using StardewValley;
 using StardewValley.Enchantments;
+using StardewValley.Locations;
 using StardewValley.TerrainFeatures;
 using StardewValley.Tools;
 using Utility = MoreToolEnchantments.Framework.Util.Utility;
@@ -21,7 +22,7 @@ public class AutomaticEnchantment : BaseEnchantment
     private static readonly PerScreen<bool> ShouldHoldTool = new(() => false);
     
     public override bool CanApplyTo(Item item) => item is StardewValley.Tools.Pickaxe or StardewValley.Tools.Axe 
-        or StardewValley.Tools.Hoe or WateringCan;
+        or StardewValley.Tools.Hoe or StardewValley.Tools.WateringCan;
 
     public override string GetName() => Helper.Translation.Get("enchantment.automatic.name");
 
@@ -67,6 +68,13 @@ public class AutomaticEnchantment : BaseEnchantment
                         break;
                 }
                 break;
+            case StardewValley.Tools.WateringCan wateringCan:
+                foreach (var actionTile in GetDefaultRange(player.Tile))
+                {
+                    if (TryUseWateringCan(player.currentLocation, actionTile, player, wateringCan))
+                        break;
+                }
+                break;
         }
     }
     
@@ -79,7 +87,7 @@ public class AutomaticEnchantment : BaseEnchantment
         if (e.Button.IsUseToolButton() && ShouldHoldTool.Value)
         {
             Helper.Input.Suppress(e.Button);
-            Game1.player.BeginUsingTool();
+            Game1.player.EndUsingTool();
             ShouldHoldTool.Value = false;
         }
     }
@@ -140,6 +148,26 @@ public class AutomaticEnchantment : BaseEnchantment
         if (Config.AutomaticEnableHoeDirt &&
             loc.doesTileHaveProperty((int)tile.X, (int)tile.Y, "Diggable", "Back") != null &&
             !loc.IsTileBlockedBy(tile))
+        {
+            BeginHoldingTool(tile, player);
+            return true;
+        }
+        return false;
+    }
+
+    private static bool TryUseWateringCan(GameLocation loc, Vector2 tile, Farmer player,
+        StardewValley.Tools.WateringCan wateringCan)
+    {
+        loc.terrainFeatures.TryGetValue(tile, out var feature);
+        if (feature is HoeDirt { state.Value: HoeDirt.dry })
+        {
+            BeginHoldingTool(tile, player);
+            return true;
+        }
+        var tileX = (int)tile.X;
+        var tileY = (int)tile.Y;
+        if (loc is VolcanoDungeon dungeon && dungeon.isTileOnMap(tile) && dungeon.waterTiles[tileX, tileY] && 
+            !dungeon.cooledLavaTiles.ContainsKey(new Vector2(tileX, tileY)))
         {
             BeginHoldingTool(tile, player);
             return true;

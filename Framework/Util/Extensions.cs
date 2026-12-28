@@ -15,4 +15,15 @@ public static class Extensions
         artifact = obj;
         return true;
     }
+
+    public static bool IsSeeds(this Item item, [MaybeNullWhen(false)] out SObject seeds)
+    {
+        if (item is not SObject { Type: "Seeds" } obj)
+        {
+            seeds = null;
+            return false;
+        }
+        seeds = obj;
+        return true;
+    }
 }

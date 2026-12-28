@@ -8,3 +8,6 @@ public class LaunchRegistrable : Attribute { }
 
 [AttributeUsage(AttributeTargets.Class)]
 public class Enchantment : Attribute { }
+
+[AttributeUsage(AttributeTargets.Class)]
+public class Command : Attribute { }

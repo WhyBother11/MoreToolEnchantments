@@ -1,4 +1,5 @@
 using MoreToolEnchantments.Framework.Enchantments;
+using StardewValley.TerrainFeatures;
 
 namespace MoreToolEnchantments.Integrations.Gmcm.Pages;
 
@@ -8,13 +9,6 @@ public static class IncludePageBuilder
     {
         GmcmApi.AddPage(Manifest, "IncludePage", () => Helper.Translation.Get("config.include-page.title"));
         GmcmApi.AddParagraph(Manifest, () => Helper.Translation.Get("config.include-page.text"));
-        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeTapper, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeTapper = value;
-            },
-            () => Helper.Translation.Get("config.option.include.tapper"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeFungal, 
             value =>
             {
@@ -22,6 +16,13 @@ public static class IncludePageBuilder
                 Config.IncludeFungal = value;
             },
             () => Helper.Translation.Get("config.option.include.fungal"));
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeTapper, 
+            value =>
+            {
+                Enchantments.OnEnchantmentToggled();
+                Config.IncludeTapper = value;
+            },
+            () => Helper.Translation.Get("config.option.include.tapper"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeRainLover, 
             value =>
             {
@@ -57,6 +58,13 @@ public static class IncludePageBuilder
                 Config.IncludePaleontologist = value;
             },
             () => Helper.Translation.Get("config.option.include.paleontologist"));
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeGoldRush, 
+            value =>
+            {
+                Enchantments.OnEnchantmentToggled();
+                Config.IncludeGoldRush = value;
+            },
+            () => Helper.Translation.Get("config.option.include.gold-rush"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeExplosive, 
             value =>
             {
@@ -85,12 +93,13 @@ public static class IncludePageBuilder
                 Config.IncludeReplanting = value;
             },
             () => Helper.Translation.Get("config.option.include.replanting"));
-        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeSowing, value =>
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeSpeedy, 
+            value =>
             {
                 Enchantments.OnEnchantmentToggled();
-                Config.IncludeSowing = value;
+                Config.IncludeSpeedy = value;
             },
-            () => Helper.Translation.Get("config.option.include.sowing"));
+            () => Helper.Translation.Get("config.option.include.speedy"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeAutomatic, value =>
             {
                 Enchantments.OnEnchantmentToggled();
@@ -116,5 +125,11 @@ public static class IncludePageBuilder
                 Config.IncludeRestoring = value;
             },
             () => Helper.Translation.Get("config.option.include.restoring"));
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeSowing, value =>
+            {
+                Enchantments.OnEnchantmentToggled();
+                Config.IncludeSowing = value;
+            },
+            () => Helper.Translation.Get("config.option.include.sowing"));
     }
 }

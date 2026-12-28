@@ -58,7 +58,7 @@ public static class ValuesPageBuilder
         GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.treasure-hunter.name"));
         GmcmApi.AddNumberOption(Manifest,
             () => (float)Config.TreasureHunterChance,
-            value => Config.TreasureHunterChance = (int)value,
+            value => Config.TreasureHunterChance = value,
             () => Helper.Translation.Get("config.option.values.treasure-hunter.chance"),
             () => Helper.Translation.Get("config.option.values.treasure-hunter.chance.tooltip"),
             0f, 1f, 0.025f
@@ -67,14 +67,14 @@ public static class ValuesPageBuilder
         GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.doll-lover.name"));
         GmcmApi.AddNumberOption(Manifest,
             () => (float)Config.DollLoverStrangeChance,
-            value => Config.DollLoverStrangeChance = (int)value,
+            value => Config.DollLoverStrangeChance = value,
             () => Helper.Translation.Get("config.option.values.doll-lover.strange.chance"),
             () => Helper.Translation.Get("config.option.values.doll-lover.strange.chance.tooltip"),
             0f, 1f, 0.025f
         );
         GmcmApi.AddNumberOption(Manifest,
             () => (float)Config.DollLoverAncientChance,
-            value => Config.DollLoverAncientChance = (int)value,
+            value => Config.DollLoverAncientChance = value,
             () => Helper.Translation.Get("config.option.values.doll-lover.ancient.chance"),
             () => Helper.Translation.Get("config.option.values.doll-lover.ancient.chance.tooltip"),
             0f, 1f, 0.025f
@@ -83,9 +83,18 @@ public static class ValuesPageBuilder
         GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.paleontologist.name"));
         GmcmApi.AddNumberOption(Manifest,
             () => (float)Config.PaleontologistChanceMult,
-            value => Config.PaleontologistChanceMult = (int)value,
+            value => Config.PaleontologistChanceMult = value,
             () => Helper.Translation.Get("config.option.values.paleontologist.mult"),
             () => Helper.Translation.Get("config.option.values.paleontologist.mult.tooltip"),
+            0f, 10f, 0.25f
+        );
+        
+        GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.gold-rush.name"));
+        GmcmApi.AddNumberOption(Manifest,
+            () => (float)Config.GoldRushMult,
+            value => Config.GoldRushMult = value,
+            () => Helper.Translation.Get("config.option.values.gold-rush.mult"),
+            () => Helper.Translation.Get("config.option.values.gold-rush.mult.tooltip"),
             0f, 10f, 0.25f
         );
         
@@ -132,13 +141,20 @@ public static class ValuesPageBuilder
             0f, 1f, 0.025f
         );
         
-        GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.fortunate.name"));
+        GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.speedy.name"));
         GmcmApi.AddNumberOption(Manifest,
-            () => (float)Config.FortunateChance,
-            value => Config.FortunateChance = value,
-            () => Helper.Translation.Get("config.option.values.fortunate.chance"),
-            () => Helper.Translation.Get("config.option.values.fortunate.chance.tooltip"),
-            0f, 1f, 0.025f
+            () => Config.SpeedySpeed,
+            value => Config.SpeedySpeed = value,
+            () => Helper.Translation.Get("config.option.values.speedy.speed"),
+            () => Helper.Translation.Get("config.option.values.speedy.speed.tooltip"),
+            0f, 10f, 0.25f
+        );
+        GmcmApi.AddNumberOption(Manifest,
+            () => Config.SpeedyDuration,
+            value => Config.SpeedyDuration = value,
+            () => Helper.Translation.Get("config.option.values.speedy.speed.duration"),
+            () => Helper.Translation.Get("config.option.values.speedy.speed.duration.tooltip"),
+            0f, 100f, 0.5f
         );
         
         GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.automatic.name"));
@@ -199,8 +215,6 @@ public static class ValuesPageBuilder
             () => Helper.Translation.Get("config.option.values.restoring.gold.chance.tooltip"),
             0f, 1f, 0.025f
         );
-        
-        GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.restoring.name"));
         GmcmApi.AddNumberOption(Manifest,
             () => (float)Config.RestoringSilverChance,
             value => Config.RestoringSilverChance = value,

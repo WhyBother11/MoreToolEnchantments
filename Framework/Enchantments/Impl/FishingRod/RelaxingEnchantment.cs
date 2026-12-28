@@ -23,7 +23,7 @@ public class RelaxingEnchantment : FishingRodEnchantment
     private static void OnUpdateTicked_RestoreStamina(object? sender, UpdateTickedEventArgs e)
     {
         var player = Game1.player;
-        if (!e.IsOneSecond || !player.UsingTool || !Utility.CurrentToolHasEnchantment<RelaxingEnchantment>() ||
+        if (!e.IsMultipleOf(30) || !player.UsingTool || !Utility.CurrentToolHasEnchantment<RelaxingEnchantment>() ||
             Game1.activeClickableMenu is BobberBar)
             return;
         player.Stamina += Config.RelaxingRestoreStamina;

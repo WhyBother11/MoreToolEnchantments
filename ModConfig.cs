@@ -21,6 +21,9 @@ public class ModConfig
     
     public bool IncludePaleontologist { get; set; } = true;
     
+    // Pan
+    public bool IncludeGoldRush { get; set; } = true;
+    
     // Pickaxe
     public bool IncludeExplosive { get; set; } = true;
     
@@ -31,16 +34,20 @@ public class ModConfig
     
     public bool IncludeReplanting { get; set; } = true;
     
-    public bool IncludeSowing { get; set; } = true;
+    // Watering Can
+    public bool IncludeSpeedy { get; set; } = true;
     
     // Multi
-    public bool IncludeRestoring { get; set; } = true;
     
     public bool IncludeAutomatic { get; set; } = true;
     
+    public bool IncludeFortunate { get; set; } = true;
+    
     public bool IncludeMysterious { get; set; } = true;
     
-    public bool IncludeFortunate { get; set; } = true;
+    public bool IncludeRestoring { get; set; } = true;
+    
+    public bool IncludeSowing { get; set; } = true;
     
     // Axe
     public double FungalMushroomChance { get; set; } = 0.15;
@@ -54,7 +61,7 @@ public class ModConfig
 
     public float RainLoverCatchTime { get; set; } = 0.66f;
 
-    public int RelaxingRestoreStamina { get; set; } = 3;
+    public int RelaxingRestoreStamina { get; set; } = 2;
     
     public double TreasureHunterChance { get; set; } = 0.15;
     
@@ -64,6 +71,9 @@ public class ModConfig
     public double DollLoverStrangeChance { get; set; } = 0.05;
 
     public double PaleontologistChanceMult { get; set; } = 4.0;
+    
+    // Pan
+    public double GoldRushMult { get; set; } = 2; 
     
     // Pickaxe
     public double ExplosiveChance { get; set; } = 0.1;
@@ -76,6 +86,11 @@ public class ModConfig
     public double PreservingChance { get; set; } = 0.5;
     
     public double ReplantingChance { get; set; } = 0.15;
+    
+    // Watering Can
+    public float SpeedySpeed { get; set; } = 0.75f;
+
+    public float SpeedyDuration { get; set; } = 60;
     
     // Multi
     public bool AutomaticEnableAll { get; set; } = true;
@@ -90,7 +105,7 @@ public class ModConfig
     
     public double FortunateChance { get; set; } = 0.25;
     
-    public double MysteriousChanceMult { get; set; } = 2.0;
+    public double MysteriousChanceMult { get; set; } = 3.0;
     
     public double RestoringSilverChance { get; set; } = 0.25;
     

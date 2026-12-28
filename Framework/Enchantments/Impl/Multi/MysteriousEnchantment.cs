@@ -15,10 +15,16 @@ namespace MoreToolEnchantments.Framework.Enchantments.Impl.Multi;
 [HarmonyPatch]
 public class MysteriousEnchantment : BaseEnchantment
 {
-    public override bool CanApplyTo(Item item) => item is StardewValley.Tools.Hoe or Pan or StardewValley.Tools.Axe;
+    public override bool CanApplyTo(Item item) =>
+        item is StardewValley.Tools.Hoe or StardewValley.Tools.Pan or StardewValley.Tools.Axe;
 
     public override string GetName() => Helper.Translation.Get("enchantment.mysterious.name");
 
+    /// <summary>
+    /// Transpiler for GameLocation.digUpArtifactSpot to increase chance of mystery boxes appearing.
+    /// </summary>
+    /// <param name="instructions">The original IL instructions.</param>
+    /// <returns>The modified IL instructions.</returns>
     [HarmonyPatch(typeof(GameLocation), nameof(GameLocation.digUpArtifactSpot))]
     [HarmonyTranspiler]
     private static IEnumerable<CodeInstruction> GameLocation_digUpArtifactSpot_Transpiler(
@@ -56,7 +62,12 @@ public class MysteriousEnchantment : BaseEnchantment
         }
     }
     
-    [HarmonyPatch(typeof(Pan), nameof(Pan.getPanItems))]
+    /// <summary>
+    /// Transpiler for Pan.getPanItems to increase chance of mystery boxes appearing.
+    /// </summary>
+    /// <param name="instructions">The original IL instructions.</param>
+    /// <returns>The modified IL instructions.</returns>
+    [HarmonyPatch(typeof(StardewValley.Tools.Pan), nameof(StardewValley.Tools.Pan.getPanItems))]
     [HarmonyTranspiler]
     private static IEnumerable<CodeInstruction> Pan_getPanItems_Transpiler(
         IEnumerable<CodeInstruction> instructions)
@@ -85,6 +96,11 @@ public class MysteriousEnchantment : BaseEnchantment
         }
     }
 
+    /// <summary>
+    /// Transpiler for Tree.performToolAction to increase chance of mystery boxes appearing when chopping trees.
+    /// </summary>
+    /// <param name="instructions">The original IL instructions.</param>
+    /// <returns>The modified IL instructions.</returns>
     [HarmonyPatch(typeof(Tree), nameof(Tree.performToolAction))]
     [HarmonyTranspiler]
     private static IEnumerable<CodeInstruction> Tree_performToolAction_Transpiler(
@@ -107,6 +123,33 @@ public class MysteriousEnchantment : BaseEnchantment
         catch (Exception e)
         {
             Log.Error("Failed to inject instructions for multiplying mystery box chance for chopping trees.", e);
+            return instructions;
+        }
+    }
+
+    [HarmonyPatch(typeof(StardewValley.Tools.FishingRod), nameof(StardewValley.Tools.FishingRod.openTreasureMenuEndFunction))]
+    [HarmonyTranspiler]
+    private static IEnumerable<CodeInstruction> FishingRod_openTreasureMenuEndFunction_Transpiler(
+        IEnumerable<CodeInstruction> instructions)
+    {
+        try
+        {
+            var matcher = new CodeMatcher(instructions);
+            // match: Utility.tryRollMysteryBox(...)
+            matcher.MatchStartForward(
+                new CodeMatch(OpCodes.Ldnull),
+                new CodeMatch(OpCodes.Call, AccessTools.Method(typeof(SUtility), nameof(SUtility.tryRollMysteryBox)))
+            );
+            // from: Utility.tryRollMysteryBox(0.08 + Game1.player.team.AverageDailyLuck() / 5.0)
+            // to: Utility.tryRollMysteryBox(MysteriousEnchantment.AdjustChance(0.08 + Game1.player.team.AverageDailyLuck() / 5.0)))
+            matcher.Insert(
+                new CodeMatch(OpCodes.Call, AccessTools.Method(typeof(MysteriousEnchantment), nameof(AdjustChance)))
+            );
+            return matcher.Instructions();
+        }
+        catch (Exception e)
+        {
+            Log.Error("Failed to inject instructions for multiplying mystery box chance for treasure chests.", e);
             return instructions;
         }
     }

@@ -5,7 +5,6 @@ using MoreToolEnchantments.Framework.Util;
 using StardewValley;
 using StardewValley.Enchantments;
 using StardewValley.Extensions;
-using StardewValley.Tools;
 using Utility = MoreToolEnchantments.Framework.Util.Utility;
 
 namespace MoreToolEnchantments.Framework.Enchantments.Impl.Multi;
@@ -15,7 +14,7 @@ namespace MoreToolEnchantments.Framework.Enchantments.Impl.Multi;
 [HarmonyPatch]
 public class FortunateEnchantment : BaseEnchantment
 {
-    public override bool CanApplyTo(Item item) => item is StardewValley.Tools.Pickaxe or Pan;
+    public override bool CanApplyTo(Item item) => item is StardewValley.Tools.Pickaxe or StardewValley.Tools.Pan;
 
     public override string GetName() => Helper.Translation.Get("enchantment.fortunate.name");
 
@@ -60,7 +59,7 @@ public class FortunateEnchantment : BaseEnchantment
         }
     }
 
-    [HarmonyPatch(typeof(Pan), nameof(Pan.getPanItems))]
+    [HarmonyPatch(typeof(StardewValley.Tools.Pan), nameof(StardewValley.Tools.Pan.getPanItems))]
     [HarmonyPostfix]
     private static void Pan_getPanItems_Postfix(GameLocation location, Farmer who, List<Item> __result)
     {

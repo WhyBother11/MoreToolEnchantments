@@ -4,12 +4,15 @@ using MoreToolEnchantments.Framework.Util;
 using StardewValley;
 using StardewValley.Enchantments;
 using StardewValley.TerrainFeatures;
+using StardewValley.Tools;
 
 namespace MoreToolEnchantments.Framework.Enchantments;
 
 public delegate void ArtifactSpotItemHandler(Item item, GameLocation loc, int tileX, int tileY);
 
-public delegate void OnTreeFall(Tree tree, Vector2 tile);
+public delegate void FallenTreeHandler(Tree tree, Vector2 tile);
+
+public delegate void WateredTileHandler(GameLocation loc, Vector2 tile);
 
 public static class Util
 {
@@ -33,7 +36,7 @@ public static class Util
         return matcher;
     }
 
-    public static CodeMatcher HandleTreeFallDrops(this CodeMatcher matcher, OnTreeFall onTreeFall)
+    public static CodeMatcher HandleTreeFallDrops(this CodeMatcher matcher, FallenTreeHandler handler)
     {
         // match around: location.localSound("leafrustle")
         matcher.MatchStartForward(
@@ -49,11 +52,31 @@ public static class Util
             new CodeMatch(OpCodes.Ble_Un)
         ).ThrowIfNotMatch("Cannot find instructions for falling tree rotation check.");
         var labels = matcher.Advance(1).Instruction.ExtractLabels();
-        // insert: onTreeFall.Invoke(this, tile)
+        // insert: handler.Invoke(this, tile)
         matcher.Insert(
             new CodeInstruction(OpCodes.Ldarg_0).WithLabels(labels),
             new CodeInstruction(OpCodes.Ldloc_1),
-            new CodeInstruction(OpCodes.Call, onTreeFall.Method)
+            new CodeInstruction(OpCodes.Call, handler.Method)
+        );
+        return matcher;
+    }
+    
+    [HarmonyPatch(typeof(WateringCan), nameof(WateringCan.DoFunction))]
+    [HarmonyTranspiler]
+    public static CodeMatcher HandleWateredTile(this CodeMatcher matcher, WateredTileHandler handler)
+    {
+        // match: location.performToolAction(this, (int)tileLocation.X, (int)tileLocation.Y);
+        matcher.MatchEndForward(
+            new CodeMatch(OpCodes.Callvirt,
+                AccessTools.Method(typeof(GameLocation), nameof(GameLocation.performToolAction))),
+            new CodeMatch(OpCodes.Pop)
+        ).ThrowIfNotMatch("Cannot find instructions for performing tool action on location tile.")
+            .Advance(1);
+        // insert handler.Invoke(location, tileLocation)
+        matcher.Insert(
+            new CodeInstruction(OpCodes.Ldarg_1),
+            new CodeInstruction(OpCodes.Ldloc_S, 5),
+            new CodeInstruction(OpCodes.Call, handler.Method)
         );
         return matcher;
     }
