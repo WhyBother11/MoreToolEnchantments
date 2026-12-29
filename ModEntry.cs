@@ -1,5 +1,6 @@
 using System.Reflection;
 using HarmonyLib;
+using MoreToolEnchantments.Framework.Enchantments;
 using MoreToolEnchantments.Framework.Util;
 using MoreToolEnchantments.Integrations;
 using MoreToolEnchantments.Integrations.API;
@@ -63,9 +64,16 @@ public class ModEntry : Mod
         GmcmApi = configMenu;
         configMenu.Register(
             mod: ModManifest,
-            reset: () => Config = new ModConfig(),
-            save: () => Helper.WriteConfig(Config)
-        );
+            reset: () =>
+            {
+                Enchantments.OnEnchantmentToggled();
+                Config = new ModConfig();
+            },
+            save: () =>
+            {
+                Enchantments.OnEnchantmentToggled();
+                Helper.WriteConfig(Config);
+            });
         MainPageBuilder.Build();
     }
     

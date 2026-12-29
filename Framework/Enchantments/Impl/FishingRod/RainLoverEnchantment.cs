@@ -14,6 +14,11 @@ public class RainLoverEnchantment : FishingRodEnchantment
 {
     public override string GetName() => Helper.Translation.Get("enchantment.rain-lover.name");
 
+    /// <summary>
+    /// Postfix for Tool.AddEquipmentEffects to add fishing level in tool's equipment effects.
+    /// </summary>
+    /// <param name="__instance">The tool instance.</param>
+    /// <param name="effects">Associated with equipped tool <see cref="BuffEffects"/> instance.</param>
     [HarmonyPatch(typeof(Tool), nameof(Tool.AddEquipmentEffects))]
     [HarmonyPostfix]
     private static void Tool_AddEquipmentEffects_Postfix(Tool __instance, BuffEffects effects)
@@ -25,6 +30,12 @@ public class RainLoverEnchantment : FishingRodEnchantment
         }
     }
 
+    /// <summary>
+    /// Postfix for FishingRod.calculateTimeUntilFishingBite to modify maximum fish nibble time.
+    /// </summary>
+    /// <param name="__result">The nibble time.</param>
+    /// <param name="__instance">The <see cref="StardewValley.Tools.FishingRod"/> instance used to fish.</param>
+    /// <returns>The modified nibble time.</returns>
     [HarmonyPatch(typeof(StardewValley.Tools.FishingRod), "calculateTimeUntilFishingBite")]
     [HarmonyPostfix]
     private static float FishingRod_calculateTimeUntilFishingBite_Postfix(float __result,

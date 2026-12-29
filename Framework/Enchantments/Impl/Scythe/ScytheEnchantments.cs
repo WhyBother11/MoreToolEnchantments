@@ -1,15 +1,13 @@
 using System.Reflection.Emit;
 using HarmonyLib;
 using StardewValley;
-using StardewValley.Enchantments;
 using StardewValley.Tools;
 
 namespace MoreToolEnchantments.Framework.Enchantments.Impl.Scythe;
 
 [HarmonyPatch]
-public class ScytheEnchantment : BaseEnchantment
+public static class ScytheEnchantments
 {
-    public override bool CanApplyTo(Item item) => item is Tool tool && tool.isScythe();
     
     [HarmonyPrepare]
     private static bool ShouldPatch() =>
@@ -95,7 +93,7 @@ public class ScytheEnchantment : BaseEnchantment
             // from: !isScythe()
             // to: !ConsumeScytheCheck(isScythe())  [!false]
             matcher.Insert(
-                new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(ScytheEnchantment), nameof(ConsumeScytheCheck)))
+                new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(ScytheEnchantments), nameof(ConsumeScytheCheck)))
             );
             return matcher.Instructions();
         }

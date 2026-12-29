@@ -20,6 +20,11 @@ public class RelaxingEnchantment : FishingRodEnchantment
         Helper.Events.GameLoop.UpdateTicked += OnUpdateTicked_RestoreStamina;
     }
 
+    /// <summary>
+    /// Add stamina to player, if necessary.
+    /// </summary>
+    /// <param name="sender">Event sender.</param>
+    /// <param name="e">See <see cref="UpdateTickedEventArgs"/>.</param>
     private static void OnUpdateTicked_RestoreStamina(object? sender, UpdateTickedEventArgs e)
     {
         var player = Game1.player;

@@ -154,6 +154,11 @@ public class MysteriousEnchantment : BaseEnchantment
         }
     }
 
+    /// <summary>
+    /// Modify chance of mystery box appearing.
+    /// </summary>
+    /// <param name="chance">The mystery box chance.</param>
+    /// <returns>The modified mystery box chance.</returns>
     private static double AdjustChance(double chance)
     {
         return Utility.CurrentToolHasEnchantment<MysteriousEnchantment>() 

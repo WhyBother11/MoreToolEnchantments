@@ -93,9 +93,19 @@ public class TreasureHunterEnchantment : FishingRodEnchantment
         }
     }
 
+    /// <summary>
+    /// Get extra chance for treasure chest appearing.
+    /// </summary>
+    /// <param name="rod">The <see cref="StardewValley.Tools.FishingRod"/> instance.</param>
+    /// <returns>The extra chance.</returns>
     private static double GetExtraChance(StardewValley.Tools.FishingRod rod) => 
         rod.hasEnchantmentOfType<TreasureHunterEnchantment>() ? Config.TreasureHunterChance : 0.0;
 
+    /// <summary>
+    /// Add roe item to the treasure chest items.
+    /// </summary>
+    /// <param name="rod">The <see cref="StardewValley.Tools.FishingRod"/> instance.</param>
+    /// <param name="treasures">The list of items in treasure chest.</param>
     private static void AddRoe(StardewValley.Tools.FishingRod rod, List<Item> treasures)
     {
         if (!rod.hasEnchantmentOfType<TreasureHunterEnchantment>()) return;

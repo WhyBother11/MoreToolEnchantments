@@ -10,7 +10,6 @@ using MoreToolEnchantments.Framework.Enchantments.Impl.Scythe;
 using MoreToolEnchantments.Framework.Enchantments.Impl.WateringCan;
 using MoreToolEnchantments.Framework.Util;
 using StardewValley.Enchantments;
-using PreservingEnchantment = StardewValley.Enchantments.PreservingEnchantment;
 
 namespace MoreToolEnchantments.Framework.Enchantments;
 
@@ -35,8 +34,7 @@ public static class Enchantments
     public static void OnEnchantmentToggled()
     {
         var field = Helper.Reflection.GetField<List<BaseEnchantment>?>(typeof(BaseEnchantment), "_enchantments");
-        var list = field.GetValue();
-        list = null;
+        field.SetValue(null);
     }
     
     /// <summary>
@@ -80,7 +78,7 @@ public static class Enchantments
                 case GoldRushEnchantment when Config.IncludeGoldRush:
                 case ExplosiveEnchantment when Config.IncludeExplosive:
                 case FindingEnchantment when Config.IncludeFinding:    
-                case PreservingEnchantment when Config.IncludeReviving:
+                case RevivingEnchantments when Config.IncludeReviving:
                 case ReplantingEnchantment when Config.IncludeReplanting:
                 case SpeedyEnchantment when Config.IncludeSpeedy:
                 case AutomaticEnchantment when Config.IncludeAutomatic:

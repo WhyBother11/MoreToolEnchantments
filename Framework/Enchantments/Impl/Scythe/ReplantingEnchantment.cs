@@ -2,6 +2,7 @@ using System.Xml.Serialization;
 using HarmonyLib;
 using MoreToolEnchantments.Framework.Util;
 using StardewValley;
+using StardewValley.Enchantments;
 using StardewValley.TerrainFeatures;
 using Utility = MoreToolEnchantments.Framework.Util.Utility;
 
@@ -10,8 +11,11 @@ namespace MoreToolEnchantments.Framework.Enchantments.Impl.Scythe;
 [XmlType("Mods_WhyBother11_MTEnch_Replanting")]
 [Enchantment]
 [HarmonyPatch]
-public class ReplantingEnchantment : ScytheEnchantment
+public class ReplantingEnchantment : BaseEnchantment
 {
+    
+    public override bool CanApplyTo(Item item) => item is Tool tool && tool.isScythe();
+    
     public override string GetName() => Helper.Translation.Get("enchantment.replanting.name");
 
     /// <summary>

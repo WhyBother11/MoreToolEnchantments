@@ -29,7 +29,7 @@ public class MoreToolEnchantmentsApi : IMoreToolEnchantmentsApi
             "Explosive" => tool.hasEnchantmentOfType<ExplosiveEnchantment>(),
             "Finding" => tool.hasEnchantmentOfType<FindingEnchantment>(),
             "Replanting" => tool.hasEnchantmentOfType<ReplantingEnchantment>(),
-            "Reviving" => tool.hasEnchantmentOfType<RevivingEnchantment>(),
+            "Reviving" => tool.hasEnchantmentOfType<RevivingEnchantments>(),
             "Speedy" => tool.hasEnchantmentOfType<SpeedyEnchantment>(),
             "Automatic" => tool.hasEnchantmentOfType<AutomaticEnchantment>(),
             "Fortunate" => tool.hasEnchantmentOfType<FortunateEnchantment>(),

@@ -2,18 +2,22 @@ using System.Xml.Serialization;
 using HarmonyLib;
 using MoreToolEnchantments.Framework.Util;
 using StardewValley;
+using StardewValley.Enchantments;
 using StardewValley.Objects;
 using StardewValley.TerrainFeatures;
 using Utility = MoreToolEnchantments.Framework.Util.Utility;
 
 namespace MoreToolEnchantments.Framework.Enchantments.Impl.Scythe;
 
-[XmlType("Mods_WhyBother11_MTEnch_Preserving")]
+[XmlType("Mods_WhyBother11_MTEnch_Reviving")]
 [Enchantment]
 [HarmonyPatch]
-public class RevivingEnchantment : ScytheEnchantment
+public class RevivingEnchantments : BaseEnchantment
 {
-    public override string GetName() => Helper.Translation.Get("enchantment.preserving.name");
+    
+    public override bool CanApplyTo(Item item) => item is Tool tool && tool.isScythe();
+    
+    public override string GetName() => Helper.Translation.Get("enchantment.reviving.name");
 
     /// <summary>
     /// Prefix for HoeDirt.destroyCrop to try and create crop item based on scyted dead plant.
@@ -24,7 +28,7 @@ public class RevivingEnchantment : ScytheEnchantment
     private static void HoeDirt_destroyCrop_Prefix(HoeDirt __instance)
     {
         if (__instance.crop is not null && __instance.crop.dead.Value && 
-            Utility.CurrentToolHasEnchantment<RevivingEnchantment>() && Game1.random.NextDouble() < Config.RevivingChance)
+            Utility.CurrentToolHasEnchantment<RevivingEnchantments>() && Game1.random.NextDouble() < Config.RevivingChance)
         {
             var crop = __instance.crop;
             var cropItem = crop.programColored.Value 

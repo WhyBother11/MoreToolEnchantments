@@ -1,6 +1,3 @@
-using MoreToolEnchantments.Framework.Enchantments;
-using StardewValley.TerrainFeatures;
-
 namespace MoreToolEnchantments.Integrations.Gmcm.Pages;
 
 public static class IncludePageBuilder
@@ -10,126 +7,65 @@ public static class IncludePageBuilder
         GmcmApi.AddPage(Manifest, "IncludePage", () => Helper.Translation.Get("config.include-page.title"));
         GmcmApi.AddParagraph(Manifest, () => Helper.Translation.Get("config.include-page.text"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeFungal, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeFungal = value;
-            },
+            value => Config.IncludeFungal = value,
             () => Helper.Translation.Get("config.option.include.fungal"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeTapper, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeTapper = value;
-            },
+            value => Config.IncludeTapper = value,
             () => Helper.Translation.Get("config.option.include.tapper"));
+        
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeRainLover, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeRainLover = value;
-            },
+            value => Config.IncludeRainLover = value,
             () => Helper.Translation.Get("config.option.include.rain-lover"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeRelaxing, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeRelaxing = value;
-            },
+            value => Config.IncludeRelaxing = value,
             () => Helper.Translation.Get("config.option.include.relaxing"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeTreasureHunter, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeTreasureHunter = value;
-            },
+            value => Config.IncludeTreasureHunter = value,
             () => Helper.Translation.Get("config.option.include.treasure-hunter"));
+        
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeDollLover, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeDollLover = value;
-            },
+            value => Config.IncludeDollLover = value,
             () => Helper.Translation.Get("config.option.include.doll-lover"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludePaleontologist, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludePaleontologist = value;
-            },
+            value => Config.IncludePaleontologist = value,
             () => Helper.Translation.Get("config.option.include.paleontologist"));
+        
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeGoldRush, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeGoldRush = value;
-            },
+            value => Config.IncludeGoldRush = value,
             () => Helper.Translation.Get("config.option.include.gold-rush"));
+        
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeExplosive, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeExplosive = value;
-            },
+            value => Config.IncludeExplosive = value,
             () => Helper.Translation.Get("config.option.include.explosive"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeFinding, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeFinding = value;
-            },
+            value => Config.IncludeFinding = value,
             () => Helper.Translation.Get("config.option.include.finding"));
+        
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeReplanting, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeReplanting = value;
-            },
+            value => Config.IncludeReplanting = value,
             () => Helper.Translation.Get("config.option.include.replanting"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeReviving, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeReviving = value;
-            },
+            value => Config.IncludeReviving = value,
             () => Helper.Translation.Get("config.option.include.reviving"));
+        
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeSpeedy, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeSpeedy = value;
-            },
+            value => Config.IncludeSpeedy = value,
             () => Helper.Translation.Get("config.option.include.speedy"));
-        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeAutomatic, value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeAutomatic = value;
-            },
+        
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeAutomatic, 
+            value => Config.IncludeAutomatic = value,
             () => Helper.Translation.Get("config.option.include.automatic"));
-        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeFortunate, value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeFortunate = value;
-            },
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeFortunate, 
+            value => Config.IncludeFortunate = value,
             () => Helper.Translation.Get("config.option.include.fortunate"));
-        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeMysterious, value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeMysterious = value;
-            },
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeMysterious, 
+            value => Config.IncludeMysterious = value,
             () => Helper.Translation.Get("config.option.include.mysterious"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeRestoring, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeRestoring = value;
-            },
+            value => Config.IncludeRestoring = value,
             () => Helper.Translation.Get("config.option.include.restoring"));
-        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeSowing, value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludeSowing = value;
-            },
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeSowing, 
+            value => Config.IncludeSowing = value,
             () => Helper.Translation.Get("config.option.include.sowing"));
     }
 }
