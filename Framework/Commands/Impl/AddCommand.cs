@@ -1,9 +1,11 @@
+using MoreToolEnchantments.Framework.Util;
 using StardewValley;
 using StardewValley.Enchantments;
 using StardewValley.Extensions;
 
 namespace MoreToolEnchantments.Framework.Commands.Impl;
 
+[Command]
 public class AddCommand : ICommand
 {
     public string Name => "add";

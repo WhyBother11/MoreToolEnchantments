@@ -18,6 +18,12 @@ public class FortunateEnchantment : BaseEnchantment
 
     public override string GetName() => Helper.Translation.Get("enchantment.fortunate.name");
 
+    /// <summary>
+    /// Transpiler for GameLocation.breakStone to find every object debris spawning, check the spawned item and add extra
+    /// debris, if necessary.
+    /// </summary>
+    /// <param name="instructions">The original IL instructions.</param>
+    /// <returns>The modified IL instructions.</returns>
     [HarmonyPatch(typeof(GameLocation), "breakStone")]
     [HarmonyTranspiler]
     private static IEnumerable<CodeInstruction> GameLocation_breakStone_Transpiler(
@@ -59,6 +65,12 @@ public class FortunateEnchantment : BaseEnchantment
         }
     }
 
+    /// <summary>
+    /// Postfix for Pan.getPanItems to adjust quantity of panned items, if necessary.
+    /// </summary>
+    /// <param name="location">The location of panning spot.</param>
+    /// <param name="who">The player who panned.</param>
+    /// <param name="__result">The result list of panned items.</param>
     [HarmonyPatch(typeof(StardewValley.Tools.Pan), nameof(StardewValley.Tools.Pan.getPanItems))]
     [HarmonyPostfix]
     private static void Pan_getPanItems_Postfix(GameLocation location, Farmer who, List<Item> __result)
@@ -77,6 +89,13 @@ public class FortunateEnchantment : BaseEnchantment
         }
     }
 
+    /// <summary>
+    /// Try to spawn extra debris if <paramref name="itemId"/> corresponds to ore or gem item.
+    /// </summary>
+    /// <param name="itemId">The item ID used to spawn debris.</param>
+    /// <param name="x">The debris X coordinate.</param>
+    /// <param name="y">The debris Y coordinate.</param>
+    /// <param name="r">The random to use.</param>
     private static void TrySpawnExtraItemDebris(string itemId, int x, int y, Random r)
     {
         if (!Utility.CurrentToolHasEnchantment<FortunateEnchantment>() ||

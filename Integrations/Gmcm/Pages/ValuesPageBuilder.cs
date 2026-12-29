@@ -171,6 +171,12 @@ public static class ValuesPageBuilder
             () => Helper.Translation.Get("config.option.values.automatic.enable.hoe-dirt.tooltip")
         );
         GmcmApi.AddBoolOption(Manifest,
+            () => Config.AutomaticEnableHold,
+            value => Config.AutomaticEnableHold = value,
+            () => Helper.Translation.Get("config.option.values.automatic.enable.hold"),
+            () => Helper.Translation.Get("config.option.values.automatic.enable.hold.tooltip")
+        );
+        GmcmApi.AddBoolOption(Manifest,
             () => Config.AutomaticAxeOnNonGrownTree,
             value => Config.AutomaticAxeOnNonGrownTree = value,
             () => Helper.Translation.Get("config.option.values.automatic.enable.axe-nongrown"),
@@ -187,6 +193,12 @@ public static class ValuesPageBuilder
             value => Config.AutomaticToggleHoeDirtKeys = value,
             () => Helper.Translation.Get("config.option.values.automatic.keys.enable.hoe-dirt"),
             () => Helper.Translation.Get("config.option.values.automatic.keys.enable.hoe-dirt.tooltip")
+        );
+        GmcmApi.AddKeybindList(Manifest,
+            () => Config.AutomaticToggleHoldKeys,
+            value => Config.AutomaticToggleHoldKeys = value,
+            () => Helper.Translation.Get("config.option.values.automatic.keys.enable.hold"),
+            () => Helper.Translation.Get("config.option.values.automatic.keys.enable.hold.tooltip")
         );
         
         GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.fortunate.name"));

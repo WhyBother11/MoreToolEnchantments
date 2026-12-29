@@ -97,11 +97,15 @@ public class ModConfig
     
     public bool AutomaticEnableHoeDirt { get; set; } = false;
     
+    public bool AutomaticEnableHold { get; set; } = true;
+    
     public bool AutomaticAxeOnNonGrownTree { get; set; } = false;
 
     public KeybindList AutomaticToggleKeys { get; set; } = KeybindList.Parse("T");
     
-    public KeybindList AutomaticToggleHoeDirtKeys { get; set; } = KeybindList.Parse("H");
+    public KeybindList AutomaticToggleHoeDirtKeys { get; set; } = KeybindList.Parse("U");
+    
+    public KeybindList AutomaticToggleHoldKeys { get; set; } = KeybindList.Parse("H");
     
     public double FortunateChance { get; set; } = 0.25;
     

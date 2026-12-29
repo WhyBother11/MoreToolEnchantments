@@ -32,7 +32,7 @@ public class SowingEnchantment : BaseEnchantment
     }
 
     /// <summary>
-    /// Postfix for HoeDirt.destroyCrop to plant crop using seeds from inventory.
+    /// Postfix for HoeDirt.destroyCrop to plant crop using seeds from inventory after destroying it.
     /// </summary>
     /// <param name="__instance">The <see cref="HoeDirt"/> instance with crop.</param>
     /// <param name="__state">The saved crop state.</param>
@@ -53,9 +53,14 @@ public class SowingEnchantment : BaseEnchantment
         __instance.plant(seed, Game1.player, false);
     }
 
+    /// <summary>
+    /// Transpiler for WateringCan.DoFunction to intercept tile watering and plant crop using seeds from inventory.
+    /// </summary>
+    /// <param name="instructions">The original IL instructions.</param>
+    /// <returns>The modified IL instructions.</returns>
     [HarmonyPatch(typeof(StardewValley.Tools.WateringCan), nameof(StardewValley.Tools.WateringCan.DoFunction))]
     [HarmonyTranspiler]
-    private static IEnumerable<CodeInstruction>? WateringCan_DoFunction_ApplyWetTranspiler(
+    private static IEnumerable<CodeInstruction>? WateringCan_DoFunction_Transpiler(
         IEnumerable<CodeInstruction> instructions)
     {
         try

@@ -14,6 +14,12 @@ public class GoldRushEnchantment : PanEnchantment
 {
     public override string GetName() => Helper.Translation.Get("enchantment.gold-rush.name");
 
+    /// <summary>
+    /// Transpiler for Pan.getPanItems to increase chance of gold ore and try to add gold bars.
+    /// </summary>
+    /// <param name="instructions">The original IL instructions.</param>
+    /// <param name="generator">The <see cref="ILGenerator"/>.</param>
+    /// <returns>The modified IL instructions.</returns>
     [HarmonyPatch(typeof(StardewValley.Tools.Pan), nameof(StardewValley.Tools.Pan.getPanItems))]
     [HarmonyTranspiler]
     private static IEnumerable<CodeInstruction> Pan_getPanItems_Transpiler(IEnumerable<CodeInstruction> instructions,
@@ -65,16 +71,29 @@ public class GoldRushEnchantment : PanEnchantment
         }
     }
 
+    /// <summary>
+    /// Increase chance of gold ore, if necessary.
+    /// </summary>
+    /// <param name="chance">Vanilla (or externally modified) chance.</param>
+    /// <param name="pan">The <see cref="StardewValley.Tools.Pan"/> instance.</param>
+    /// <returns>The resulting chance.</returns>
     private static double IncreaseChance(double chance, StardewValley.Tools.Pan pan)
     {
         return pan.hasEnchantmentOfType<GoldRushEnchantment>()
             ? chance * Config.GoldRushMult : chance;
     }
 
+    /// <summary>
+    /// Try to add gold bar to the list of panned items, if necessary.
+    /// </summary>
+    /// <param name="chance">Vanilla (or externally modified) chance of gold ore.</param>
+    /// <param name="pan">The <see cref="StardewValley.Tools.Pan"/> instance.</param>
+    /// <param name="items">The list of panned items.</param>
+    /// <param name="r">The random to use.</param>
     private static void TryAddGoldBar(double chance, StardewValley.Tools.Pan pan, List<Item> items, Random r)
     {
         if (!pan.hasEnchantmentOfType<GoldRushEnchantment>()) return;
-        var totalChance = chance * Config.GoldRushMult;
+        var totalChance = chance * Config.GoldRushMult / 2;
         if (r.NextDouble() < totalChance)
             items.Add(ItemRegistry.Create("336"));
     }

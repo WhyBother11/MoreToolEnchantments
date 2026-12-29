@@ -26,6 +26,11 @@ public class SpeedyEnchantment : WateringCanEnchantment
         Helper.Events.Content.AssetRequested += OnAssetRequested;
     }
 
+    /// <summary>
+    /// Add Speedy buff data to Data/Buffs.
+    /// </summary>
+    /// <param name="sender">The event sender.</param>
+    /// <param name="e">See <see cref="AssetRequestedEventArgs"/>.</param>
     private static void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
     {
         if (e.NameWithoutLocale.IsEquivalentTo("Data/Buffs"))
@@ -46,6 +51,10 @@ public class SpeedyEnchantment : WateringCanEnchantment
         }
     }
 
+    /// <summary>
+    /// Postfix for HoeDirt.performToolAction to grant Speedy buff if <paramref name="t"/> is watering can.
+    /// </summary>
+    /// <param name="t">The tool instance used on this <see cref="HoeDirt"/> instance.</param>
     [HarmonyPatch(typeof(HoeDirt), nameof(HoeDirt.performToolAction))]
     [HarmonyPostfix]
     private static void HoeDirt_performToolAction_Postfix(Tool t)
@@ -56,6 +65,14 @@ public class SpeedyEnchantment : WateringCanEnchantment
         }
     }
 
+    /// <summary>
+    /// Postfix for HoeDirt.performToolAction to grant Speedy buff if <paramref name="t"/> is watering can and is about
+    /// to be used on lava tiles.
+    /// </summary>
+    /// <param name="__instance">The <see cref="VolcanoDungeon"/> instance.</param>
+    /// <param name="t">The tool used.</param>
+    /// <param name="tileX">The X tile coordinate for used tool.</param>
+    /// <param name="tileY">The Y tile coordinate for used tool.</param>
     [HarmonyPatch(typeof(VolcanoDungeon), nameof(VolcanoDungeon.performToolAction))]
     [HarmonyPrefix]
     private static void VolcanoDungeon_performToolAction_Postfix(VolcanoDungeon __instance, Tool t,

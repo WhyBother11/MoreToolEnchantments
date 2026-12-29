@@ -14,6 +14,11 @@ public class ExplosiveEnchantment : PickaxeEnchantment
 {
     public override string GetName() => Helper.Translation.Get("enchantment.explosive.name");
 
+    /// <summary>
+    /// Transpiler for Pickaxe.DoFunction to add chance for explosion after stone is broken.
+    /// </summary>
+    /// <param name="instructions">The original IL instructions.</param>
+    /// <returns>The modified IL instructions.</returns>
     [HarmonyPatch(typeof(StardewValley.Tools.Pickaxe), nameof(StardewValley.Tools.Pickaxe.DoFunction))]
     [HarmonyTranspiler]
     private static IEnumerable<CodeInstruction> Pickaxe_DoFunction_Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -54,10 +59,17 @@ public class ExplosiveEnchantment : PickaxeEnchantment
         }
     }
 
+    /// <summary>
+    /// Try to trigger explosion on <paramref name="stoneTileX"/>, <paramref name="stoneTileY"/> coordinates.
+    /// </summary>
+    /// <param name="loc">The location with broken stone.</param>
+    /// <param name="pickaxe">The <see cref="StardewValley.Tools.Pickaxe"/> instance used to break stone.</param>
+    /// <param name="stoneTileX">The broken stone X tile coordinate.</param>
+    /// <param name="stoneTileY">The broken stone Y tile coordinate.</param>
     private static void TryTriggerExplosion(GameLocation loc, StardewValley.Tools.Pickaxe pickaxe, int stoneTileX, int stoneTileY)
     {
         if (!pickaxe.hasEnchantmentOfType<ExplosiveEnchantment>() || Game1.random.NextDouble() >= Config.ExplosiveChance)
             return;
-        loc.explode(new Vector2(stoneTileX, stoneTileY), 1, pickaxe.getLastFarmerToUse(), damageFarmers: false);
+        loc.explode(new Vector2(stoneTileX, stoneTileY), 2, pickaxe.getLastFarmerToUse(), damageFarmers: false);
     }
 }

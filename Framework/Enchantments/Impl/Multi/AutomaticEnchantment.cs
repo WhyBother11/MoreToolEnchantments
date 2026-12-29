@@ -7,7 +7,6 @@ using StardewValley;
 using StardewValley.Enchantments;
 using StardewValley.Locations;
 using StardewValley.TerrainFeatures;
-using StardewValley.Tools;
 using Utility = MoreToolEnchantments.Framework.Util.Utility;
 
 namespace MoreToolEnchantments.Framework.Enchantments.Impl.Multi;
@@ -32,6 +31,11 @@ public class AutomaticEnchantment : BaseEnchantment
         Helper.Events.Input.ButtonPressed += OnButtonPressed;
     }
 
+    /// <summary>
+    /// Send left mouse if tool holding should be simulated, and check if tool should automatically be used.
+    /// </summary>
+    /// <param name="sender">The event sender.</param>
+    /// <param name="e">See <see cref="UpdateTickedEventArgs"/>.</param>
     private static void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
     {
         if (!Context.IsPlayerFree || !Config.AutomaticEnableAll) return;
@@ -62,14 +66,18 @@ public class AutomaticEnchantment : BaseEnchantment
                 }
                 break;
             case StardewValley.Tools.Hoe hoe:
-                foreach (var actionTile in GetDefaultRange(player.Tile))
+                var range = Config.AutomaticEnableHold 
+                    ? GetHoldToolRange(player.Tile) : GetDefaultRange(player.Tile);
+                foreach (var actionTile in range)
                 {
                     if (TryUseHoe(player.currentLocation, actionTile, player, hoe))
                         break;
                 }
                 break;
             case StardewValley.Tools.WateringCan wateringCan:
-                foreach (var actionTile in GetDefaultRange(player.Tile))
+                range = Config.AutomaticEnableHold 
+                    ? GetHoldToolRange(player.Tile) : GetDefaultRange(player.Tile);
+                foreach (var actionTile in range)
                 {
                     if (TryUseWateringCan(player.currentLocation, actionTile, player, wateringCan))
                         break;
@@ -84,7 +92,9 @@ public class AutomaticEnchantment : BaseEnchantment
             Config.AutomaticEnableAll = !Config.AutomaticEnableAll;
         if (Config.AutomaticToggleHoeDirtKeys.AnyEquals(e.Button))
             Config.AutomaticEnableHoeDirt = !Config.AutomaticEnableHoeDirt;
-        if (e.Button.IsUseToolButton() && ShouldHoldTool.Value)
+        if (Config.AutomaticToggleHoldKeys.AnyEquals(e.Button))
+            Config.AutomaticEnableHold = !Config.AutomaticEnableHold;
+        if (e.Button.IsActionButton() && ShouldHoldTool.Value)
         {
             Helper.Input.Suppress(e.Button);
             Game1.player.EndUsingTool();
@@ -98,6 +108,17 @@ public class AutomaticEnchantment : BaseEnchantment
         yield return new Vector2(origin.X - 1, origin.Y);
         yield return new Vector2(origin.X + 1, origin.Y);
         yield return new Vector2(origin.X, origin.Y + 1);
+    }
+
+    private static IEnumerable<Vector2> GetHoldToolRange(Vector2 origin)
+    {
+        yield return Game1.player.FacingDirection switch
+        {
+            <= FacingDirection.Up => origin + new Vector2(0, -1),
+            FacingDirection.Down => origin + new Vector2(0, 1),
+            FacingDirection.Right => origin + new Vector2(1, 0),
+            >= FacingDirection.Left => origin + new Vector2(-1, 0)
+        };
     }
 
     private static bool TryUsePickaxe(GameLocation loc, Vector2 tile, Farmer player, StardewValley.Tools.Pickaxe pickaxe)
@@ -149,7 +170,9 @@ public class AutomaticEnchantment : BaseEnchantment
             loc.doesTileHaveProperty((int)tile.X, (int)tile.Y, "Diggable", "Back") != null &&
             !loc.IsTileBlockedBy(tile))
         {
-            BeginHoldingTool(tile, player);
+            if (Config.AutomaticEnableHold) 
+                BeginHoldingTool(tile, player);
+            else TriggerTool(tile, player);
             return true;
         }
         return false;
@@ -161,7 +184,9 @@ public class AutomaticEnchantment : BaseEnchantment
         loc.terrainFeatures.TryGetValue(tile, out var feature);
         if (feature is HoeDirt { state.Value: HoeDirt.dry })
         {
-            BeginHoldingTool(tile, player);
+            if (Config.AutomaticEnableHold) 
+                BeginHoldingTool(tile, player);
+            else TriggerTool(tile, player);
             return true;
         }
         var tileX = (int)tile.X;
@@ -169,7 +194,9 @@ public class AutomaticEnchantment : BaseEnchantment
         if (loc is VolcanoDungeon dungeon && dungeon.isTileOnMap(tile) && dungeon.waterTiles[tileX, tileY] && 
             !dungeon.cooledLavaTiles.ContainsKey(new Vector2(tileX, tileY)))
         {
-            BeginHoldingTool(tile, player);
+            if (Config.AutomaticEnableHold) 
+                BeginHoldingTool(tile, player);
+            else TriggerTool(tile, player);
             return true;
         }
         return false;

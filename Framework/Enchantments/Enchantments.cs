@@ -38,6 +38,18 @@ public static class Enchantments
         var list = field.GetValue();
         list = null;
     }
+    
+    /// <summary>
+    /// Prefix for BaseEnchantment.GetAvailableEnchantments to save whether enchantment list is null.
+    /// </summary>
+    /// <param name="__result">The result list of enchantments.</param>
+    [HarmonyPatch(typeof(BaseEnchantment), nameof(BaseEnchantment.GetAvailableEnchantments))]
+    [HarmonyPrefix]
+    private static void BaseEnchantment_GetAvailableEnchantments_Prefix(ref List<BaseEnchantment> __result, ref bool __state)
+    {
+        var field = Helper.Reflection.GetField<List<BaseEnchantment>?>(typeof(BaseEnchantment), "_enchantments");
+        __state = field.GetValue() is null;
+    }
 
     /// <summary>
     /// Postfix for BaseEnchantment.GetAvailableEnchantments to add mod enchantments if needed.
@@ -45,14 +57,10 @@ public static class Enchantments
     /// <param name="__result">The result list of enchantments.</param>
     [HarmonyPatch(typeof(BaseEnchantment), nameof(BaseEnchantment.GetAvailableEnchantments))]
     [HarmonyPostfix]
-    private static void BaseEnchantment_GetAvailableEnchantments_Postfix(ref List<BaseEnchantment> __result)
+    private static void BaseEnchantment_GetAvailableEnchantments_Postfix(ref List<BaseEnchantment> __result, bool __state)
     {
-        var field = Helper.Reflection.GetField<List<BaseEnchantment>?>(typeof(BaseEnchantment), "_enchantments");
-        if (field.GetValue() is null)
-        {
-            Log.Error("NUUUUUUULL");
+        if (__state) 
             __result.AddRange(ModEnchantments.FilterOutDisabled());
-        }
     }
 
     private static List<BaseEnchantment> FilterOutDisabled(this List<BaseEnchantment> enchantments)

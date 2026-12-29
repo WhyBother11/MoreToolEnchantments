@@ -1,10 +1,11 @@
+using MoreToolEnchantments.Framework.Util;
 using StardewValley;
 using StardewValley.Enchantments;
 using StardewValley.Extensions;
-using StardewValley.Menus;
 
 namespace MoreToolEnchantments.Framework.Commands.Impl;
 
+[Command]
 public class RerollCommand : ICommand
 {
     public string Name => "reroll";

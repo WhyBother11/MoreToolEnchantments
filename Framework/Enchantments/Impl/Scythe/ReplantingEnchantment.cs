@@ -12,7 +12,7 @@ namespace MoreToolEnchantments.Framework.Enchantments.Impl.Scythe;
 [HarmonyPatch]
 public class ReplantingEnchantment : ScytheEnchantment
 {
-    public override string GetName() => Helper.Translation.Get("enchantment.sowing.name");
+    public override string GetName() => Helper.Translation.Get("enchantment.replanting.name");
 
     /// <summary>
     /// Prefix for HoeDirt.destroyCrop to save crop instance that is about to be destroyed.

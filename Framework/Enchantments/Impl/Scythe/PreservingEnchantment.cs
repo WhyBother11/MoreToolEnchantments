@@ -15,6 +15,10 @@ public class PreservingEnchantment : ScytheEnchantment
 {
     public override string GetName() => Helper.Translation.Get("enchantment.preserving.name");
 
+    /// <summary>
+    /// Prefix for HoeDirt.destroyCrop to try and create crop item based on scyted dead plant.
+    /// </summary>
+    /// <param name="__instance"><see cref="HoeDirt"/> instance with crop about to be destroyed.</param>
     [HarmonyPatch(typeof(HoeDirt), nameof(HoeDirt.destroyCrop))]
     [HarmonyPrefix]
     private static void HoeDirt_destroyCrop_Prefix(HoeDirt __instance)
