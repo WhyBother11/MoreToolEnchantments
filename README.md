@@ -44,5 +44,5 @@ whose documentation should be printed (for example, `reroll`).
 
 ## For C# modders
 
-This mod exposes [API](https://github.com/WhyBother11/MoreToolEnchantments/blob/master/Integrations/API/IMoreToolEnchantments.cs)
+This mod exposes [API](https://github.com/WhyBother11/MoreToolEnchantments/blob/master/Integrations/API/IMoreToolEnchantmentsApi.cs)
 to check whether one of mod's enchantments is applied to the tool or get the mod's config.
