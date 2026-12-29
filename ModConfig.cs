@@ -30,9 +30,9 @@ public class ModConfig
     public bool IncludeFinding { get; set; } = true;
     
     // Scythe
-    public bool IncludePreserving { get; set; } = true;
-    
     public bool IncludeReplanting { get; set; } = true;
+    
+    public bool IncludeReviving { get; set; } = true;
     
     // Watering Can
     public bool IncludeSpeedy { get; set; } = true;
@@ -83,9 +83,9 @@ public class ModConfig
     public double FindingLadderMult { get; set; } = 1.25;
     
     // Scythe
-    public double PreservingChance { get; set; } = 0.5;
-    
     public double ReplantingChance { get; set; } = 0.15;
+    
+    public double RevivingChance { get; set; } = 0.5;
     
     // Watering Can
     public float SpeedySpeed { get; set; } = 0.75f;

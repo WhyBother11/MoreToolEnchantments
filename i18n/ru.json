@@ -18,7 +18,7 @@
     "config.option.include.gold-rush": "Enable Чары Золотой лихорадки",
     "config.option.include.explosive": "Включить Взрывные чары",
     "config.option.include.finding": "Включить Ищущие чары",
-    "config.option.include.preserving": "Включить Сохраняющие чары",
+    "config.option.include.reviving": "Включить Оживляющие чары",
     "config.option.include.replanting": "Включить Заново сажающие чары",
     "config.option.include.speedy": "Включить Скоростные чары",
     "config.option.include.sowing": "Включить Сеющие чары",
@@ -54,8 +54,8 @@
     "config.option.values.finding.shaft.chance.tooltip": "Дополнительный шанс появления ямы при разрушении камней в Пещере черепа.",
     "config.option.values.finding.ladder.mult": "Множитель шанса лестниц",
     "config.option.values.finding.ladder.mult.tooltip": "Множитель шанса появления лестниц при разрушении камней.",
-    "config.option.values.preserving.chance": "Шанс",
-    "config.option.values.preserving.chance.tooltip": "Когда мертвое растение скошено, шанс получить соответствующую культуру.",
+    "config.option.values.reviving.chance": "Шанс",
+    "config.option.values.reviving.chance.tooltip": "Когда мертвое растение скошено, шанс получить соответствующую культуру.",
     "config.option.values.replanting.chance": "Шанс",
     "config.option.values.replanting.chance.tooltip": "Когда растение скошено, шанс заново его посадить.",
     "config.option.values.speedy.speed": "Скорость",
@@ -95,12 +95,15 @@
     "enchantment.gold-rush.name": "Чары Золотой лихорадки",
     "enchantment.explosive.name": "Взрывные чары",
     "enchantment.finding.name": "Ищущие чары",
-    "enchantment.preserving.name": "Сохраняющие сары",
+    "enchantment.reviving.name": "Оживляющие сары",
     "enchantment.replanting.name": "Заново сажающие сары",
     "enchantment.speedy.name": "Скоростные",
     "enchantment.automatic.name": "Автоматические сары",
     "enchantment.fortunate.name": "Удачливые чары",
     "enchantment.mysterious.name": "Загадочные чары",
     "enchantment.restoring.name": "Реставрирующие чары",
-    "enchantment.sowing.name": "Сеющие чары"
+    "enchantment.sowing.name": "Сеющие чары",
+    /// buffs ///
+    "buff.speedy.name": "Скоростной",
+    "buff.speedy.description": "Успешное использование лейки дало вам увеличенную скорость."
 }

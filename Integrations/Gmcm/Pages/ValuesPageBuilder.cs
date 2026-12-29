@@ -123,21 +123,21 @@ public static class ValuesPageBuilder
             0f, 10f, 0.25f
         );
         
-        GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.preserving.name"));
-        GmcmApi.AddNumberOption(Manifest,
-            () => (float)Config.PreservingChance,
-            value => Config.PreservingChance = value,
-            () => Helper.Translation.Get("config.option.values.preserving.chance"),
-            () => Helper.Translation.Get("config.option.values.preserving.chance.tooltip"),
-            0f, 1f, 0.025f
-        );
-        
         GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.replanting.name"));
         GmcmApi.AddNumberOption(Manifest,
             () => (float)Config.ReplantingChance,
             value => Config.ReplantingChance = value,
             () => Helper.Translation.Get("config.option.values.replanting.chance"),
             () => Helper.Translation.Get("config.option.values.replanting.chance.tooltip"),
+            0f, 1f, 0.025f
+        );
+        
+        GmcmApi.AddSubHeader(Manifest, () => Helper.Translation.Get("enchantment.reviving.name"));
+        GmcmApi.AddNumberOption(Manifest,
+            () => (float)Config.RevivingChance,
+            value => Config.RevivingChance = value,
+            () => Helper.Translation.Get("config.option.values.reviving.chance"),
+            () => Helper.Translation.Get("config.option.values.reviving.chance.tooltip"),
             0f, 1f, 0.025f
         );
         

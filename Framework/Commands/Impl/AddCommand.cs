@@ -12,7 +12,7 @@ public class AddCommand : ICommand
     
     public string Documentation =>
         @"
-Add enchantments as specified.
+Add enchantments as specified on tools that don't have one.
 
 Usage: wb11.mtench add [thisTool] [excludeMod]
 

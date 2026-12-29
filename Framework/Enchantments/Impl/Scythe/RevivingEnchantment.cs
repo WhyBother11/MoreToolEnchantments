@@ -11,7 +11,7 @@ namespace MoreToolEnchantments.Framework.Enchantments.Impl.Scythe;
 [XmlType("Mods_WhyBother11_MTEnch_Preserving")]
 [Enchantment]
 [HarmonyPatch]
-public class PreservingEnchantment : ScytheEnchantment
+public class RevivingEnchantment : ScytheEnchantment
 {
     public override string GetName() => Helper.Translation.Get("enchantment.preserving.name");
 
@@ -24,7 +24,7 @@ public class PreservingEnchantment : ScytheEnchantment
     private static void HoeDirt_destroyCrop_Prefix(HoeDirt __instance)
     {
         if (__instance.crop is not null && __instance.crop.dead.Value && 
-            Utility.CurrentToolHasEnchantment<PreservingEnchantment>() && Game1.random.NextDouble() < Config.PreservingChance)
+            Utility.CurrentToolHasEnchantment<RevivingEnchantment>() && Game1.random.NextDouble() < Config.RevivingChance)
         {
             var crop = __instance.crop;
             var cropItem = crop.programColored.Value 

@@ -79,13 +79,6 @@ public static class IncludePageBuilder
                 Config.IncludeFinding = value;
             },
             () => Helper.Translation.Get("config.option.include.finding"));
-        GmcmApi.AddBoolOption(Manifest, () => Config.IncludePreserving, 
-            value =>
-            {
-                Enchantments.OnEnchantmentToggled();
-                Config.IncludePreserving = value;
-            },
-            () => Helper.Translation.Get("config.option.include.preserving"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeReplanting, 
             value =>
             {
@@ -93,6 +86,13 @@ public static class IncludePageBuilder
                 Config.IncludeReplanting = value;
             },
             () => Helper.Translation.Get("config.option.include.replanting"));
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeReviving, 
+            value =>
+            {
+                Enchantments.OnEnchantmentToggled();
+                Config.IncludeReviving = value;
+            },
+            () => Helper.Translation.Get("config.option.include.reviving"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeSpeedy, 
             value =>
             {

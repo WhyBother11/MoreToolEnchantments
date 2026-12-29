@@ -2,6 +2,7 @@ using System.Reflection;
 using HarmonyLib;
 using MoreToolEnchantments.Framework.Util;
 using MoreToolEnchantments.Integrations;
+using MoreToolEnchantments.Integrations.API;
 using MoreToolEnchantments.Integrations.Gmcm;
 using MoreToolEnchantments.Integrations.Gmcm.Pages;
 using StardewModdingAPI;
@@ -37,6 +38,8 @@ public class ModEntry : Mod
 
         Helper.Events.GameLoop.GameLaunched += OnGameLaunched;
     }
+
+    public override object GetApi() => new MoreToolEnchantmentsApi();
 
     private void OnGameLaunched(object? sender, GameLaunchedEventArgs e)
     {

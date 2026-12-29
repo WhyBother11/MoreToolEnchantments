@@ -80,7 +80,7 @@ public static class Enchantments
                 case GoldRushEnchantment when Config.IncludeGoldRush:
                 case ExplosiveEnchantment when Config.IncludeExplosive:
                 case FindingEnchantment when Config.IncludeFinding:    
-                case PreservingEnchantment when Config.IncludePreserving:
+                case PreservingEnchantment when Config.IncludeReviving:
                 case ReplantingEnchantment when Config.IncludeReplanting:
                 case SpeedyEnchantment when Config.IncludeSpeedy:
                 case AutomaticEnchantment when Config.IncludeAutomatic:
