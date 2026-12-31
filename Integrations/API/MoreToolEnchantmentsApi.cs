@@ -7,6 +7,7 @@ using MoreToolEnchantments.Framework.Enchantments.Impl.Pickaxe;
 using MoreToolEnchantments.Framework.Enchantments.Impl.Scythe;
 using MoreToolEnchantments.Framework.Enchantments.Impl.WateringCan;
 using StardewValley;
+using StardewValley.Enchantments;
 
 namespace MoreToolEnchantments.Integrations.API;
 
@@ -26,10 +27,13 @@ public class MoreToolEnchantmentsApi : IMoreToolEnchantmentsApi
             "DollLover" => tool.hasEnchantmentOfType<DollLoverEnchantment>(),
             "Paleontologist" => tool.hasEnchantmentOfType<PaleontologistEnchantment>(),
             "GoldRush" => tool.hasEnchantmentOfType<GoldRushEnchantment>(),
+            "Protective" => tool.hasEnchantmentOfType<ProtectiveEnchantment>(),
             "Explosive" => tool.hasEnchantmentOfType<ExplosiveEnchantment>(),
             "Finding" => tool.hasEnchantmentOfType<FindingEnchantment>(),
+            "Bountiful" => tool.hasEnchantmentOfType<BountifulEnchantment>(),
             "Replanting" => tool.hasEnchantmentOfType<ReplantingEnchantment>(),
             "Reviving" => tool.hasEnchantmentOfType<RevivingEnchantments>(),
+            "Crystallizing" => tool.hasEnchantmentOfType<CrystallizingEnchantment>(),
             "Speedy" => tool.hasEnchantmentOfType<SpeedyEnchantment>(),
             "Automatic" => tool.hasEnchantmentOfType<AutomaticEnchantment>(),
             "Fortunate" => tool.hasEnchantmentOfType<FortunateEnchantment>(),

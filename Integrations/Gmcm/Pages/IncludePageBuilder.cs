@@ -33,6 +33,9 @@ public static class IncludePageBuilder
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeGoldRush, 
             value => Config.IncludeGoldRush = value,
             () => Helper.Translation.Get("config.option.include.gold-rush"));
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeProtective, 
+            value => Config.IncludeProtective = value,
+            () => Helper.Translation.Get("config.option.include.protective"));
         
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeExplosive, 
             value => Config.IncludeExplosive = value,
@@ -41,6 +44,9 @@ public static class IncludePageBuilder
             value => Config.IncludeFinding = value,
             () => Helper.Translation.Get("config.option.include.finding"));
         
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeBountiful, 
+            value => Config.IncludeBountiful = value,
+            () => Helper.Translation.Get("config.option.include.bountiful"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeReplanting, 
             value => Config.IncludeReplanting = value,
             () => Helper.Translation.Get("config.option.include.replanting"));
@@ -48,6 +54,9 @@ public static class IncludePageBuilder
             value => Config.IncludeReviving = value,
             () => Helper.Translation.Get("config.option.include.reviving"));
         
+        GmcmApi.AddBoolOption(Manifest, () => Config.IncludeCrystallizing, 
+            value => Config.IncludeCrystallizing = value,
+            () => Helper.Translation.Get("config.option.include.crystallizing"));
         GmcmApi.AddBoolOption(Manifest, () => Config.IncludeSpeedy, 
             value => Config.IncludeSpeedy = value,
             () => Helper.Translation.Get("config.option.include.speedy"));

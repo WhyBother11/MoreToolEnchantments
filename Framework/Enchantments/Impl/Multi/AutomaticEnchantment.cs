@@ -32,7 +32,8 @@ public class AutomaticEnchantment : BaseEnchantment
     }
 
     /// <summary>
-    /// Send left mouse if tool holding should be simulated, and check if tool should automatically be used.
+    /// Send left mouse click if tool holding should be simulated, and check if player's current tool should automatically
+    /// be used.
     /// </summary>
     /// <param name="sender">The event sender.</param>
     /// <param name="e">See <see cref="UpdateTickedEventArgs"/>.</param>

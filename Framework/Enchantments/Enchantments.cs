@@ -76,10 +76,13 @@ public static class Enchantments
                 case DollLoverEnchantment when Config.IncludeDollLover:
                 case PaleontologistEnchantment when Config.IncludePaleontologist:
                 case GoldRushEnchantment when Config.IncludeGoldRush:
+                case ProtectiveEnchantment when Config.IncludeProtective:
                 case ExplosiveEnchantment when Config.IncludeExplosive:
-                case FindingEnchantment when Config.IncludeFinding:    
+                case FindingEnchantment when Config.IncludeFinding:
+                case BountifulEnchantment when Config.IncludeBountiful:
                 case RevivingEnchantments when Config.IncludeReviving:
                 case ReplantingEnchantment when Config.IncludeReplanting:
+                case CrystallizingEnchantment when Config.IncludeCrystallizing:
                 case SpeedyEnchantment when Config.IncludeSpeedy:
                 case AutomaticEnchantment when Config.IncludeAutomatic:
                 case FortunateEnchantment when Config.IncludeFortunate:

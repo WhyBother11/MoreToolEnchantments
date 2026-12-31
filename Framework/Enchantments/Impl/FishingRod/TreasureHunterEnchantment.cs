@@ -113,11 +113,12 @@ public class TreasureHunterEnchantment : FishingRodEnchantment
         var fish = createFishMethod.Invoke<Item>();
         var objectData = ItemRegistry.GetObjectTypeDefinition();
         var basePrice = Game1.objectData[rod.whichFish.LocalItemId].Price;
-        var floatAmount = 400f / basePrice;
+        var floatAmount = (float)Config.TreasureHunterBasePrice / basePrice;
         if (objectData.CanHaveRoe(fish) && Game1.random.NextDouble() < floatAmount)
         {
             var roe = objectData.CreateFlavoredRoe(fish as SObject);
-            roe.Stack = floatAmount <= 1f ? 1 : Math.Min(5, (int)Math.Round(floatAmount));
+            roe.Stack = floatAmount <= 1f 
+                ? 1 : Math.Min(Config.TreasureHunterMaxRoeAmount, (int)Math.Round(floatAmount));
             treasures.Add(roe);
         }
     }

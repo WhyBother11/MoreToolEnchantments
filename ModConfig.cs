@@ -24,21 +24,26 @@ public class ModConfig
     // Pan
     public bool IncludeGoldRush { get; set; } = true;
     
+    public bool IncludeProtective { get; set; } = true;
+    
     // Pickaxe
     public bool IncludeExplosive { get; set; } = true;
     
     public bool IncludeFinding { get; set; } = true;
     
     // Scythe
+    public bool IncludeBountiful { get; set; } = true;
+    
     public bool IncludeReplanting { get; set; } = true;
     
     public bool IncludeReviving { get; set; } = true;
     
     // Watering Can
+    public bool IncludeCrystallizing { get; set; } = true;
+    
     public bool IncludeSpeedy { get; set; } = true;
     
     // Multi
-    
     public bool IncludeAutomatic { get; set; } = true;
     
     public bool IncludeFortunate { get; set; } = true;
@@ -64,6 +69,10 @@ public class ModConfig
     public int RelaxingRestoreStamina { get; set; } = 2;
     
     public double TreasureHunterChance { get; set; } = 0.15;
+
+    public int TreasureHunterBasePrice { get; set; } = 400;
+    
+    public int TreasureHunterMaxRoeAmount { get; set; } = 5;
     
     // Hoe
     public double DollLoverAncientChance { get; set; } = 0.5;
@@ -73,7 +82,15 @@ public class ModConfig
     public double PaleontologistChanceMult { get; set; } = 4.0;
     
     // Pan
-    public double GoldRushMult { get; set; } = 2; 
+    public double GoldRushMult { get; set; } = 2;
+
+    public int ProtectiveDefenseBonus { get; set; } = 2;
+    
+    public int ProtectiveImmunityBonus { get; set; } = 2;
+
+    public double ProtectiveProcCooldown { get; set; } = 60.0;
+    
+    public double ProtectiveProcDamageMult { get; set; } = 2.0;
     
     // Pickaxe
     public double ExplosiveChance { get; set; } = 0.1;
@@ -83,11 +100,15 @@ public class ModConfig
     public double FindingLadderMult { get; set; } = 1.25;
     
     // Scythe
+    public double BountifulChance { get; set; } = 0.15;
+    
     public double ReplantingChance { get; set; } = 0.15;
     
     public double RevivingChance { get; set; } = 0.5;
     
     // Watering Can
+    public double CrystallizingChance { get; set; } = 0.02;
+    
     public float SpeedySpeed { get; set; } = 0.75f;
 
     public float SpeedyDuration { get; set; } = 60;
